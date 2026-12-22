@@ -1,0 +1,54 @@
+spring:
+  application:
+    name: backend
+  # 商品搜索和详情从 MongoDB 的 products 集合读取。
+  mongodb:
+    uri: ${SPRING_MONGODB_URI:mongodb://127.0.0.1:27017/mall_demo}
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 11MB
+  # MyBatis 通过这个数据源读写账号、地址、收藏和购物袋。
+  datasource:
+    name: mysql
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://127.0.0.1:3306/mall_demo}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+  # 启动时按此策略运行 schema.sql，兼容首次建表和旧库补列。
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql,classpath:inventory.sql,classpath:orders.sql,classpath:schema-payment.sql,classpath:outbox.sql
+  rabbitmq:
+    host: ${RABBITMQ_HOST:127.0.0.1}
+    port: ${RABBITMQ_PORT:5672}
+    virtual-host: ${RABBITMQ_VHOST:/}
+    username: ${RABBITMQ_USERNAME}
+    password: ${RABBITMQ_PASSWORD}
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    template:
+      mandatory: true
+    listener:
+      simple:
+        acknowledge-mode: manual
+        prefetch: 8
+  task:
+    scheduling:
+      pool:
+        size: 3
+  # 会话超时时间和 Redis 命名空间也用于确定登录令牌的有效期和存储键。
+  session:
+    timeout: 7d
+    data:
+      redis:
+        namespace: mall:session
+server:
+  address: 127.0.0.1
+  port: 8080
+mall:
+  orders:
+    enabled: ${MALL_ORDERS_ENABLED:false}
+    payment-window: ${MALL_ORDERS_PAYMENT_WINDOW:PT15M}
+  # 默认从 backend 目录启动，部署时可指定商品文件夹的绝对路径。
+  product-media-directory: ${PRODUCT_MEDIA_DIR:../resources/products}

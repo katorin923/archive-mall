@@ -1,0 +1,23 @@
+# Local credentials, generated files and private data
+.DS_Store
+.env
+.env.*
+!.env.example
+*.jks
+*.p12
+*.pem
+*.key
+*.log
+*.sql.gz
+__pycache__/
+.venv/
+*.py[cod]
+.vscode/
+.idea/
+node_modules/
+target/
+unpackage/
+dist/
+resources/products/uploads/
+backend/config/
+backend/src/main/resources/application-local.*

@@ -1,0 +1,72 @@
+.market-page {
+  min-height: 100vh;
+  background: #f8f7fc;
+  color: #29263d;
+}
+/* 为固定的底部导航和设备安全区预留空间，最后一行内容仍可滚动到按钮上方。 */
+.market-shell {
+  box-sizing: border-box;
+  padding: 27px 0 calc(112px + env(safe-area-inset-bottom));
+}
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 24px;
+  color: #6d6880;
+  font-size: 13px;
+}
+.crumb-separator { color: #aaa5bc; }
+.crumb-current { color: #3e365f; }
+.page-heading { margin-bottom: 30px; }
+.page-title, .section-name {
+  display: block;
+  font-family: 'SavePixel', 'PingFang SC', sans-serif;
+  font-weight: 700;
+  letter-spacing: .015em;
+}
+.page-title { font-size: 38px; line-height: 1.25; overflow-wrap: anywhere; }
+.section-name { font-size: 24px; line-height: 1.35; }
+.page-caption { display: block; margin-top: 9px; color: #706b80; font-size: 14px; line-height: 1.65; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; margin-bottom: 18px; }
+.more-link { display: inline-flex; align-items: center; flex: none; gap: 7px; padding: 5px 0; color: #5932a6; font-size: 13px; font-weight: 600; }
+.chevron { display: inline-block; width: 6px; height: 6px; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; transform: rotate(45deg); }
+.market-action {
+  box-sizing: border-box;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: auto;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 22px;
+  border: 2px solid #29263d;
+  border-radius: 4px;
+  box-shadow: 3px 3px 0 #29263d;
+  background: #7046d8;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.market-action::after, .plain-control::after { border: 0; }
+.plain-control { box-sizing: border-box; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; color: inherit; font: inherit; text-align: inherit; line-height: 1.4; }
+.market-action:focus-visible, .plain-control:focus-visible, navigator:focus-visible { outline: 3px solid #7046d8; outline-offset: 3px; }
+/* 详情页、购物袋等内页共用推荐网格，窄屏时从四列切为两列。 */
+.recommendations { margin-top: 36px; }
+.recommendation-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 1000px) {
+  .recommendation-grid { gap: 14px; }
+}
+@media (max-width: 720px) {
+  .market-shell { padding-top: 20px; padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  .crumbs { margin-bottom: 16px; font-size: 12px; }
+  .page-heading { margin-bottom: 22px; }
+  .page-title { font-size: 29px; }
+  .section-name { font-size: 21px; }
+  .page-caption { font-size: 13px; }
+  .recommendations { margin-top: 28px; }
+  .recommendation-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+  .section-head { margin-bottom: 14px; }
+}

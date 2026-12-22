@@ -1,0 +1,27 @@
+/* 由实际渲染表单、列表或登录框的组件分别引入。 */
+.sheet { margin-bottom: 18px; padding: clamp(16px, 3vw, 28px); border: 2px solid #383049; border-radius: 4px; background: #fff; box-shadow: 3px 3px 0 #d6cfe0; }
+.login-sheet { max-width: 440px; margin: 5vh auto; }
+.toolbar, .buttons, .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.toolbar, .row { justify-content: space-between; }
+.toolbar { margin-bottom: 22px; }
+.secondary { width: auto; margin: 0; padding: 7px 14px; background: #fff; border: 1.5px solid #675872; border-radius: 4px; color: #493958; font-size: 14px; line-height: 1.4; }
+.secondary.danger { color: #9b3449; }
+.row { padding: 16px 0; border-top: 1px solid #e1dae9; }
+.row:last-child { padding-bottom: 0; }
+.name { font-weight: 700; display: block; overflow-wrap: anywhere; }
+.meta { display: block; font-size: 13px; color: #65596f; line-height: 1.7; overflow-wrap: anywhere; }
+.notice { display: block; margin: 12px 0; color: #6a3863; }
+label { display: block; margin: 16px 0; font-size: 14px; font-weight: 600; }
+input, textarea, .picker { margin-top: 6px; width: 100%; padding: 8px 12px; border: 1px solid #a69ab8; border-radius: 3px; background: #faf9fc; font-size: 15px; font-weight: 400; box-sizing: border-box; }
+input { height: 42px; }
+textarea { height: 80px; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0 18px; }
+.form-grid label { margin: 7px 0; }
+.wide { grid-column: 1 / -1; }
+.form-actions { margin-top: 16px; }
+.secret { user-select: all; font-family: monospace; overflow-wrap: anywhere; }
+@media (max-width: 620px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .row .buttons { width: 100%; }
+  .secondary { padding: 7px 11px; }
+}

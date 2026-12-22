@@ -1,0 +1,25 @@
+{
+  "pages": [
+    { "path": "pages/index/index", "style": { "navigationBarTitleText": "存档商店" } },
+    { "path": "pages/ranking/index", "style": { "navigationBarTitleText": "品牌商品数排行榜" } },
+    { "path": "pages/category/index", "style": { "navigationBarTitleText": "商品分类 · 存档商店" } },
+    { "path": "pages/product/index", "style": { "navigationBarTitleText": "商品详情 · 存档商店" } },
+    { "path": "pages/bag/index", "style": { "navigationBarTitleText": "购物袋 · 存档商店" } },
+    { "path": "pages/checkout/index", "style": { "navigationBarTitleText": "结算账单 · 存档商店" } },
+    { "path": "pages/orders/index", "style": { "navigationBarTitleText": "我的订单 · 存档商店" } },
+    { "path": "pages/orders/cashier", "style": { "navigationBarTitleText": "收银台" } },
+    { "path": "pages/orders/detail", "style": { "navigationBarTitleText": "订单详情 · 存档商店" } },
+    { "path": "pages/account/index", "style": { "navigationBarTitleText": "我的 · 存档商店" } },
+    { "path": "pages/settings/index", "style": { "navigationBarTitleText": "账号设置 · 存档商店" } },
+    { "path": "pages/addresses/index", "style": { "navigationBarTitleText": "我的地址 · 存档商店" } },
+    { "path": "pages/console/index", "style": { "navigationBarTitleText": "员工控制台 · 存档商店" } },
+    { "path": "pages/login/index", "style": { "navigationBarTitleText": "账户登录 · 存档商店" } }
+  ],
+  "globalStyle": {
+    "navigationStyle": "custom",
+    "navigationBarTextStyle": "black",
+    "navigationBarBackgroundColor": "#ffffff",
+    "backgroundColor": "#f8f7fc"
+  },
+  "uniIdRouter": {}
+}

@@ -1,0 +1,11 @@
+.order-sheet { margin: 12px 0; padding: 20px; background: white; border: 2px solid #383049; border-radius: 4px; overflow-wrap: anywhere; }
+.order-row, .total, .filters, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.order-row, .total { justify-content: space-between; padding: 14px 0; border-bottom: 1px solid #ded7e7; }
+.order-row:last-child { border-bottom: 0; }
+.state, .price { font-size: 18px; font-weight: 650; }
+.reference { display: block; color: #675f73; margin-top: 4px; font-size: 13px; }
+.filters { margin: 16px 0; }
+.filters button, .actions button { width: auto; margin: 0; border: 1px solid #716283; border-radius: 3px; background: white; color: #413150; font-size: 14px; }
+.filters button[aria-pressed="true"], .actions .primary { background: #49306e; color: white; }
+.actions { margin-top: 16px; }
+.actions button[disabled] { opacity: .55; }
